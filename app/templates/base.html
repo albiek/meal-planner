@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }} · Family Meal Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <script src="{{ url_for('static', filename='js/htmx.min.js') }}" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('views.today') }}">Family Meal Planner</a>
+        {% if logged_in %}
+        <nav class="top-nav" aria-label="Main">
+            <a href="{{ url_for('views.today') }}">Today</a>
+            <a href="{{ url_for('views.week') }}">Week</a>
+            <a href="{{ url_for('views.recipes') }}">Recipes</a>
+            <a href="{{ url_for('views.pantry') }}">Pantry</a>
+            <a href="{{ url_for('views.shopping') }}">Shopping</a>
+            <a href="{{ url_for('views.settings') }}">Settings</a>
+            <a href="{{ url_for('auth.logout') }}" class="logout">Log out</a>
+        </nav>
+        {% endif %}
+    </header>
+
+    <main id="main" class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% if logged_in %}
+    <nav class="bottom-nav" aria-label="Main">
+        <a href="{{ url_for('views.today') }}" class="{% if active == 'today' %}active{% endif %}">Today</a>
+        <a href="{{ url_for('views.week') }}" class="{% if active == 'week' %}active{% endif %}">Week</a>
+        <a href="{{ url_for('views.recipes') }}" class="{% if active == 'recipes' %}active{% endif %}">Recipes</a>
+        <a href="{{ url_for('views.pantry') }}" class="{% if active == 'pantry' %}active{% endif %}">Pantry</a>
+        <a href="{{ url_for('views.shopping') }}" class="{% if active == 'shopping' %}active{% endif %}">Shopping</a>
+    </nav>
+    {% endif %}
+</body>
+</html>

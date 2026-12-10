@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="login-card">
+    <h1>Family Meal Planner</h1>
+    <p class="lede">Sign in with the household password to continue.</p>
+
+    {% if error %}
+    <p class="alert" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if show_password_form %}
+    <form method="post" action="{{ url_for('auth.login') }}" class="login-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="password">Household password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password">
+        <button type="submit" class="btn btn-primary">Sign in</button>
+    </form>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+    <h1>{{ code }}</h1>
+    <p class="lede">{{ message }}</p>
+    <p><a class="btn" href="{{ url_for('views.today') }}">Back to Today</a></p>
+</section>
+{% endblock %}

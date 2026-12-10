@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+    <h1>{{ heading }}</h1>
+    <p class="lede">{{ description }}</p>
+</section>
+
+<section class="placeholder-card" aria-label="Placeholder">
+    <p class="placeholder-note">This screen is a placeholder for now. It will be built in a later phase.</p>
+    <ul class="screen-list">
+        {% for slug, name, desc in screens %}
+        <li><a href="{{ url_for('views.' + slug) }}" class="{% if slug == active %}current{% endif %}">{{ name }}</a></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}
